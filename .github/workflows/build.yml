@@ -1,0 +1,27 @@
+name: Build Elevator Simulator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build application
+        working-directory: elevator-simulator
+        run: mvn clean verify
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: elevator-simulator
+          path: elevator-simulator/target/elevator-simulator-1.0.0.jar

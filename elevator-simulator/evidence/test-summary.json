@@ -1,0 +1,20 @@
+{
+  "unit": {
+    "tests": 169,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integration": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "line_covered": 121,
+  "line_missed": 5,
+  "line_percent": 96.03,
+  "docker_verified": true,
+  "linux_unit_tests": 169,
+  "linux_integration_tests": 7
+}

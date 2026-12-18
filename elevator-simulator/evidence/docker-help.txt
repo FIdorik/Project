@@ -1,0 +1,1 @@
+﻿Usage: java -jar elevator-simulator-1.0.0.jar [scenario.json]

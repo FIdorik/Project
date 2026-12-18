@@ -1,6 +1,7 @@
 package ru.mirea.elevator.simulation;
 
 import ru.mirea.elevator.model.Scenario.Call;
+import java.util.Objects;
 
 final class Elevator {
     private final int id;
@@ -9,6 +10,7 @@ final class Elevator {
     private long boardedAt;
 
     Elevator(int id) {
+        if (id < 1) throw new IllegalArgumentException("id must be positive");
         this.id = id;
     }
 
@@ -25,11 +27,14 @@ final class Elevator {
     }
 
     void assign(Call nextCall) {
+        Objects.requireNonNull(nextCall, "call");
+        if (!isIdle()) throw new IllegalStateException("Elevator is already busy");
         call = nextCall;
         boardedAt = 0;
     }
 
     Simulation.Trip step(long tick) {
+        if (tick < 1) throw new IllegalArgumentException("tick must be positive");
         if (isIdle()) {
             return null;
         }

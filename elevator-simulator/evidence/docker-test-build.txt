@@ -1,0 +1,43 @@
+﻿#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 564B done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-17
+#2 DONE 0.3s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 106B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [build 1/5] FROM docker.io/library/maven:3.9.9-eclipse-temurin-17@sha256:f58d59b6273e785ac0a4477f6e9b5ba1d7731c75b906c0f7b34076f1851318cc
+#4 resolve docker.io/library/maven:3.9.9-eclipse-temurin-17@sha256:f58d59b6273e785ac0a4477f6e9b5ba1d7731c75b906c0f7b34076f1851318cc 0.0s done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [internal] load build context
+#5 transferring context: 1.98kB done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [build 4/5] COPY src ./src
+#6 CACHED
+System.Management.Automation.RemoteException
+#7 [build 2/5] WORKDIR /workspace
+#7 CACHED
+System.Management.Automation.RemoteException
+#8 [build 3/5] COPY pom.xml ./
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [build 5/5] RUN mvn -B -ntp clean verify
+#9 CACHED
+System.Management.Automation.RemoteException
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:d63ceea944fd5ebdc9d09414e97f99e4a021a44f5eb79ec8dec092c1e2be7192 done
+#10 exporting config sha256:89be606fc0ab16be00aa090d09888b4c6be78f86ba67352d0807f9325fe8c788 done
+#10 exporting attestation manifest sha256:ef945eb53d9f359a003d1781c3b1d5a024bb6f59f4bc01cb3ae3c3c6b3285073
+#10 exporting attestation manifest sha256:ef945eb53d9f359a003d1781c3b1d5a024bb6f59f4bc01cb3ae3c3c6b3285073 0.0s done
+#10 exporting manifest list sha256:3b035ca0d162de29bcd9071ce81be6ebb212f796a51dcc243d0dd81e5b7ae82a 0.0s done
+#10 naming to docker.io/library/elevator-tests:latest done
+#10 unpacking to docker.io/library/elevator-tests:latest done
+#10 DONE 0.1s

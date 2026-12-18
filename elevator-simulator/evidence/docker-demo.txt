@@ -1,0 +1,4 @@
+﻿Elevator 1: 1 -> 4 | wait: 1 | ride: 4
+Elevator 1: 4 -> 3 | wait: 6 | ride: 2
+Elevator 2: 2 -> 7 | wait: 2 | ride: 6
+Completed: 3 | ticks: 8 | average wait: 3.00

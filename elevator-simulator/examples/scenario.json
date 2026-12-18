@@ -1,0 +1,8 @@
+{
+  "floors": 5,
+  "elevators": 2,
+  "calls": [
+    {"origin": 1, "destination": 5},
+    {"origin": 3, "destination": 2}
+  ]
+}

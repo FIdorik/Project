@@ -3,6 +3,7 @@ package ru.mirea.elevator.simulation;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -11,6 +12,7 @@ import ru.mirea.elevator.model.Scenario;
 
 public final class Simulation {
     public Result run(Scenario scenario) throws InterruptedException, ExecutionException {
+        Objects.requireNonNull(scenario, "scenario");
         var pending = new ArrayDeque<>(scenario.calls());
         var dispatcher = new Dispatcher();
         var elevators = new ArrayList<Elevator>();
@@ -50,5 +52,7 @@ public final class Simulation {
 
     public record Trip(int elevatorId, Scenario.Call call, long boardedAt, long arrivedAt) {}
 
-    public record Result(long ticks, List<Trip> trips) {}
+    public record Result(long ticks, List<Trip> trips) {
+        public Result { trips = List.copyOf(trips); }
+    }
 }

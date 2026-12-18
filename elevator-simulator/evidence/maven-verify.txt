@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ru.mirea:elevator-simulator >---------------------
+[INFO] Building Elevator Simulator 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ elevator-simulator ---
+[INFO] Deleting D:\Project\submission\elevator-simulator\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ elevator-simulator ---
+[INFO] argLine set to -javaagent:C:\\Users\\SuperUser\\AppData\\Local\\Temp\\project2-build-tools\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\Project\\submission\\elevator-simulator\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ elevator-simulator ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ elevator-simulator ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ elevator-simulator ---
+[INFO] skip non existing resourceDirectory D:\Project\submission\elevator-simulator\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ elevator-simulator ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ elevator-simulator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.mirea.elevator.cli.SimulatorCommandTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.687 s -- in ru.mirea.elevator.cli.SimulatorCommandTest
+[INFO] Running ru.mirea.elevator.MainTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.828 s -- in ru.mirea.elevator.MainTest
+[INFO] Running ru.mirea.elevator.model.ScenarioTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in ru.mirea.elevator.model.ScenarioTest
+[INFO] Running ru.mirea.elevator.simulation.DispatcherTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in ru.mirea.elevator.simulation.DispatcherTest
+[INFO] Running ru.mirea.elevator.simulation.ElevatorTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in ru.mirea.elevator.simulation.ElevatorTest
+[INFO] Running ru.mirea.elevator.simulation.SimulationTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in ru.mirea.elevator.simulation.SimulationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ elevator-simulator ---
+[INFO] Building jar: D:\Project\submission\elevator-simulator\target\elevator-simulator-1.0.0.jar
+[INFO] 
+[INFO] --- shade:3.6.1:shade (default) @ elevator-simulator ---
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] jackson-annotations-2.20.jar, jackson-core-2.20.1.jar, jackson-databind-2.20.1.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] elevator-simulator-1.0.0.jar, jackson-annotations-2.20.jar, jackson-core-2.20.1.jar, jackson-databind-2.20.1.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] jackson-core-2.20.1.jar, jackson-databind-2.20.1.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] 
+[INFO] --- failsafe:3.5.2:integration-test (default) @ elevator-simulator ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.mirea.elevator.integration.ApplicationIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.690 s -- in ru.mirea.elevator.integration.ApplicationIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.2:verify (default) @ elevator-simulator ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ elevator-simulator ---
+[INFO] Loading execution data file D:\Project\submission\elevator-simulator\target\jacoco.exec
+[INFO] Analyzed bundle 'Elevator Simulator' with 9 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  23.002 s
+[INFO] Finished at: 2026-12-18T04:11:11+03:00
+[INFO] ------------------------------------------------------------------------

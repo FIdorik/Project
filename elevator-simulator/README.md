@@ -9,7 +9,7 @@
 Требуются JDK 17 или новее и Apache Maven 3.9.x. Для первой сборки нужен доступ к Maven Central. Выполните команды из корня проекта.
 
 ```text
-mvn clean package
+mvn clean verify
 java -jar target/elevator-simulator-1.0.0.jar
 ```
 
@@ -51,3 +51,81 @@ java -jar target/elevator-simulator-1.0.0.jar scenario.json
 
 - Jackson Databind 2.20.1 читает сценарии JSON. Maven подключает Jackson Core и Jackson Annotations транзитивно.
 - Maven Shade Plugin 3.6.1 упаковывает программу и её зависимости в исполняемый JAR.
+
+## Практическая работа №4: тестирование
+
+Добавлены JUnit Jupiter 5.11.4, Maven Surefire 3.5.2 (модульные тесты),
+Failsafe 3.5.2 (интеграционные тесты) и JaCoCo 0.8.12 (отчёт покрытия).
+Все тестовые классы находятся в `src/test/java`, отдельно от приложения.
+
+```text
+mvn test
+mvn clean verify
+```
+
+Первая команда запускает 169 модульных проверок. Вторая дополнительно собирает
+исполняемый JAR и запускает 7 интеграционных сценариев в отдельных JVM.
+Параметризованные тесты задают минимум семь наборов данных для основных методов.
+Тесты проверяют нормальные, граничные и ошибочные случаи. Всего 176 проверок.
+
+ТЗ и перечень сценариев: `docs/TZ_testing.md`. Результаты после сборки:
+`target/surefire-reports`, `target/failsafe-reports`, `target/site/jacoco/index.html`.
+Фактические журналы выполненной проверки сохранены в `evidence/`.
+Main проверяется запуском отдельного процесса, поэтому его выполнение не отражается
+в отчёте JaCoCo родительского процесса. Это не означает, что Main не тестируется.
+
+В ходе подготовки тестов добавлены проверки положительного номера лифта и такта,
+запрет замены активной заявки и защита списка результатов от изменений.
+
+## Практическая работа №5: Docker
+
+Команды выполняются из папки `elevator-simulator` на компьютере с Docker,
+переключённым на Linux-контейнеры. Локальные JDK и Maven для Docker не нужны.
+
+```text
+docker build --progress=plain -t elevator-demo .
+docker run --rm elevator-demo
+docker run --rm elevator-demo --help
+docker build --target tests -t elevator-tests .
+docker run --rm elevator-tests
+```
+
+`build` использует Maven 3.9.9 и JDK 17, выполняет `mvn clean verify`.
+Стадия `tests` позволяет повторно запустить JUnit внутри контейнера.
+Итоговая стадия `runtime` содержит JRE 17 и JAR приложения, без Maven,
+исходников, каталога `target` и локального репозитория Maven.
+Контейнер запускается с непривилегированным UID 10001.
+
+Свой JSON в PowerShell:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path)\examples,target=/data,readonly" elevator-demo /data/scenario.json
+```
+
+В Linux:
+
+```sh
+docker run --rm -v "$PWD/examples:/data:ro" elevator-demo /data/scenario.json
+```
+
+Аргументы после имени образа передаются программе благодаря `ENTRYPOINT`.
+Неизвестный путь или неверные параметры возвращают код 2; успешный запуск — код 0.
+
+### Статус проверки
+
+Java-сборка и все 176 тестов успешно выполнены в Windows с JDK 17.
+После установки Docker Desktop и перезагрузки Windows образ успешно собран
+в чистом Linux-окружении. Все 169 модульных и 7 интеграционных тестов прошли
+в контейнере; повторный запуск тестового образа также завершился BUILD SUCCESS.
+Проверены встроенный и пользовательский сценарии, справка, код ошибки 2,
+а также отсутствие Maven/JDK в runtime. Итоговый образ — linux/amd64,
+пользователь — 10001:10001. Журналы находятся в `evidence/docker-*.txt`,
+экспортированные JUnit-отчёты Linux — в `evidence/linux-junit/`.
+
+Объединённый отчёт контрольной работы №3 находится в `docs/Контрольная_3_Зайцев.pdf`. Он отражает текущий статус проверки. Инструкции: `docs/DEMONSTRATION.md` и `docs/GIT_PUSH.md`.
+
+Для повторной проверки подготовлены `verify-docker.ps1`, `verify-docker.sh`
+и workflow `../.github/workflows/elevator.yml`. Скрипты запускают сборку,
+проверяют сценарии и отсутствие инструментов сборки в итоговом образе.
+Workflow выполняет эти действия на Ubuntu и сохраняет журналы JUnit.
+Он подготовлен локально; отправка на GitHub и запуск workflow не выполнялись.

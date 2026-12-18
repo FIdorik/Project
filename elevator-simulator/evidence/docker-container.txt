@@ -1,0 +1,2 @@
+status=exited exit=0 image=elevator-demo user=10001:10001
+platform=linux/amd64 image=sha256:8e6a52d7aeb2c8c3b54bc969f172b892ede6106431e59da5849da256a58ebb81

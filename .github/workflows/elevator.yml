@@ -1,0 +1,55 @@
+name: Elevator tests and Docker
+on:
+  workflow_dispatch:
+  push:
+    paths: ['elevator-simulator/**', '.github/workflows/elevator.yml']
+  pull_request:
+    paths: ['elevator-simulator/**', '.github/workflows/elevator.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: elevator-simulator
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test in Linux container
+        run: docker build --progress=plain -t elevator-demo .
+      - name: Run default scenario
+        run: |
+          docker run --rm elevator-demo | tee demo.txt
+          grep -F 'Completed: 3 | ticks: 8 | average wait: 3.00' demo.txt
+      - name: Pass command line arguments
+        run: |
+          docker run --rm -v "$PWD/examples:/data:ro" elevator-demo /data/scenario.json | tee custom.txt
+          grep -F 'Completed: 2' custom.txt
+          docker run --rm elevator-demo --help
+      - name: Check invalid arguments
+        run: |
+          set +e
+          docker run --rm elevator-demo /missing.json >invalid.txt 2>&1
+          status=$?
+          set -e
+          test "$status" -eq 2
+      - name: Check runtime image has no build tools
+        run: |
+          docker run --rm --entrypoint sh elevator-demo -c \
+            'test ! -d /workspace && test ! -d /root/.m2 && ! command -v mvn && ! command -v javac'
+      - name: Export JUnit reports
+        if: always()
+        run: |
+          docker build --target build -t elevator-build .
+          id=$(docker create elevator-build)
+          mkdir -p evidence
+          docker cp "$id:/workspace/target/surefire-reports" evidence/
+          docker cp "$id:/workspace/target/failsafe-reports" evidence/
+          docker rm "$id"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elevator-check-results
+          path: |
+            elevator-simulator/evidence/
+            elevator-simulator/*.txt
